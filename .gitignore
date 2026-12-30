@@ -1,0 +1,23 @@
+__pycache__/
+/output
+/output2
+/models
+.DS_Store
+skateformer/torchlight/build/lib/torchlight
+# generated data and per-subject outputs: never commit
+data/
+results/
+*.npz
+*.xlsx
+*.mp4
+# generated data and per-subject outputs: never commit
+data/
+results/
+*.npz
+*.xlsx
+*.mp4
+
+# public skeleton data
+!skeleton_data/
+!skeleton_data/*.npz
+!skeleton_data/*.csv
