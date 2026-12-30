@@ -85,11 +85,16 @@ from transformers import VideoMAEForVideoClassification
 cache = out / "cache"
 cache.mkdir(exist_ok=True)
 
+# File names end in a stability suffix (_0 / _1) that can be out of date for a few clips; the label always
+# comes from clips.csv, so a clip is found by its name without that suffix.
+import os
+by_stem = {f.rsplit("_", 1)[0]: f for f in os.listdir(a.video_dir) if f.endswith(".mp4")}
 def load_clip(name):
     p = cache / (name + ".npy")
     if p.exists():
         return np.load(p)
-    cap = cv2.VideoCapture(str(Path(a.video_dir) / name))
+    fname = by_stem[name.rsplit("_", 1)[0]]
+    cap = cv2.VideoCapture(str(Path(a.video_dir) / fname))
     fr = []
     while True:
         ok, im = cap.read()
