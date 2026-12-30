@@ -46,6 +46,11 @@ def fold_map(assign, r):
         raise SystemExit(f"no subject column in {cols}")
     rep = next((c for c in cols if c.lower() in ("repeat", "rep", "repetition", "r")), None)
     fold = next((c for c in cols if c.lower() in ("fold", "test_fold", "f")), None)
+    spl = lc.get("split")
+    if rep is not None and fold is not None and spl is not None:
+        d = assign[(assign[rep] == r) & (assign[spl] == "test")]   # the fold in which the subject is tested
+        assert d[sub].is_unique, "a subject is tested in more than one fold"
+        return dict(zip(d[sub], d[fold]))
     if rep is not None and fold is not None:
         d = assign[assign[rep] == r]
         return dict(zip(d[sub], d[fold]))
