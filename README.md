@@ -35,15 +35,13 @@ Video capture protocol: Tandem gait videos were recorded using consumer-grade sm
 
 ### Privacy Protection
 
-To protect participant privacy, **only anonymized 3D skeleton data is publicly released**—no raw videos or personally identifiable information are included. Skeleton sequences were extracted using pose estimation algorithms (HRNet + PoseFormerV2), ensuring that individual identities cannot be recovered from the released dataset. All data sharing complies with institutional privacy policies and research ethics standards.
+To protect participant privacy, **only anonymized 3D skeleton data is publicly released**—no raw videos or personally identifiable information are included. Skeleton sequences were extracted using pose estimation algorithms (HRNet + PoseFormerV2), so that no direct identifiers are included. All data sharing complies with institutional privacy policies and research ethics standards.
 
 ### Released Data Formats
 
-We release the skeleton data in multiple modalities:
+We release the skeleton data in [`skeleton_data/`](skeleton_data/):
 
-- A. 3-second skeleton clips of 124 subjects performing tandem gait labelled stable/unstable and sarcopenia/normal, with subject and time annotations
-- B. Full-length skeleton clips of 124 subjects performing tandem gait
-- C. 3-fold cross-validation ready skeleton clips of 124 subjects performing tandem gait
+- 3-second skeleton clips of 124 subjects performing tandem gait, labelled stable/unstable (majority vote of 11 raters), with 3-fold train/val/test partitions. The format is described in [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md).
 
 ## Inference
 
@@ -96,9 +94,11 @@ python inference_analysis.py skateformer/work_dir/testvids_inference
 
 ## Training
 
-You need to download the [3-fold cross-validation ready version of the skeleton dataset.](#dataset)
-Extract the zip into the directory `skateformer/data/`.
-The zip contains the skeleton data of the subjects in a pre-configured 3-fold cross-validation format (train/val/test split).
+Build the pre-configured 3-fold partitions (train/val/test split) from the released data in [`skeleton_data/`](skeleton_data/):
+```
+python scripts/make_partitions_from_public.py
+```
+This writes `skateformer/data/sarcopenia/public/partition1.npz` to `partition3.npz`. Then train with `cd skateformer && python train.py --data_dt public --dt public`.
 This is for training, validation and testing of the stability classifier on the *stability classification* task.
 The ground truth predictions labels are stable/unstable.
 
